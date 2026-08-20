@@ -46,6 +46,28 @@
 }
 
 /* --------------------------------------------------------------------------
+   스크롤바 — 페이지마다 폭이 다르면 뷰포트 폭이 달라져서
+   가운데 정렬된 콘텐츠가 좌우로 밀립니다. 전 페이지에서 같게 고정합니다.
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--chrome-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--chrome-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--chrome-brand-text);
+}
+
+/* --------------------------------------------------------------------------
    헤더
    -------------------------------------------------------------------------- */
 .site-header {
@@ -58,7 +80,9 @@
   background: var(--chrome-glass);
   backdrop-filter: blur(14.4px);
   -webkit-backdrop-filter: blur(14.4px);
-  font-family: Inter, "Google Sans Code", Arial, sans-serif;
+  /* 페이지 스타일시트마다 body line-height 가 달라서 명시합니다
+     (styles.css 는 normal, css/style.css 는 1.6) */
+  font: 500 12.8px/1.25 Inter, "Google Sans Code", Arial, sans-serif;
 }
 
 .site-nav {
@@ -257,7 +281,7 @@
   padding: 256px 0 20.8px;
   background: var(--chrome-canvas);
   color: var(--chrome-text);
-  font-family: Inter, "Google Sans Code", Arial, sans-serif;
+  font: 400 11.2px/1.4 Inter, "Google Sans Code", Arial, sans-serif;
 }
 
 .site-footer-inner {
