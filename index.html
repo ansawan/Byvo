@@ -16,6 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="css/site-chrome.css" />
   </head>
   <body>
     <svg class="icon-sprite" aria-hidden="true">
@@ -44,33 +45,35 @@
       </symbol>
     </svg>
     <header class="site-header">
-      <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="logo-link" href="index.html" aria-label="Byvo home">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-logo" href="index.html" aria-label="Byvo home">
           <img src="assets/byvo-logo.svg" alt="Byvo" />
         </a>
-        <div class="nav-links">
-          <a class="is-active" href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <div class="nav-item">
-            <a class="nav-item-trigger" href="services.html" aria-haspopup="true">Services <svg class="nav-icon"><use href="#icon-chevron-down"></use></svg></a>
-            <div class="nav-dropdown">
-              <a href="service-bpa.html">Business Process Automation</a>
-              <a href="service-rpa.html">Robotic Process Automation</a>
-              <a href="service-voice-agents.html">AI Voice Agents</a>
-              <a href="service-n8n-workflow.html">n8n &amp; Workflow Automation</a>
-              <a href="service-chatbots.html">AI Chatbots &amp; Copilots</a>
-              <a href="service-ai-integration.html">AI Integration &amp; Custom GPTs</a>
-            </div>
+        <div class="site-nav-links">
+        <a class="is-active" href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <div class="site-nav-item">
+          <a class="site-nav-trigger" href="services.html" aria-haspopup="true">Services
+            <svg class="site-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <div class="site-dropdown">
+            <a href="service-bpa.html">Business Process Automation</a>
+            <a href="service-rpa.html">Robotic Process Automation</a>
+            <a href="service-voice-agents.html">AI Voice Agents</a>
+            <a href="service-n8n-workflow.html">n8n &amp; Workflow Automation</a>
+            <a href="service-chatbots.html">AI Chatbots &amp; Copilots</a>
+            <a href="service-ai-integration.html">AI Integration &amp; Custom GPTs</a>
           </div>
-          <a href="solutions.html">Solutions</a>
-          <a href="contact.html">Contact</a>
         </div>
-        <div class="nav-actions">
-          <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
-            <svg class="theme-icon moon"><use href="#icon-moon"></use></svg>
-            <svg class="theme-icon sun"><use href="#icon-sun"></use></svg>
+        <a href="solutions.html">Solutions</a>
+        <a href="contact.html">Contact</a>
+        </div>
+        <div class="site-nav-actions">
+          <button class="site-theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+            <svg class="site-theme-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.99 12.79A9 9 0 1 1 11.21 3.01 7 7 0 0 0 20.99 12.79Z" /></svg>
+            <svg class="site-theme-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
           </button>
-          <a class="button button-primary button-small" href="contact.html">Book a Discovery Call</a>
+          <a class="site-btn" href="contact.html">Book a Discovery Call</a>
         </div>
       </nav>
     </header>
@@ -383,52 +386,34 @@
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
+    <footer class="site-footer">
+      <div class="site-footer-inner site-footer-grid">
+        <div class="site-footer-brand">
           <img src="assets/byvo-logo.svg" alt="Byvo" />
           <p>Byvo is an AI automation agency designing and deploying workflow systems, AI voice agents, chatbots, and custom integrations.</p>
           <p>Email: [PLACEHOLDER EMAIL]<br />Phone: [PLACEHOLDER PHONE]<br />Address: [PLACEHOLDER ADDRESS]</p>
         </div>
-        <div>
+        <div class="site-footer-col">
           <h3>Company</h3>
           <a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="solutions.html">Solutions</a><a href="contact.html">Contact</a>
         </div>
-        <div>
+        <div class="site-footer-col">
           <h3>Services</h3>
           <a href="service-bpa.html">BPA Strategy</a><a href="service-rpa.html">RPA Services</a><a href="service-voice-agents.html">AI Voice Agents</a><a href="service-chatbots.html">AI Chatbots</a><a href="service-ai-integration.html">AI Integration</a>
         </div>
-        <div>
+        <div class="site-footer-col">
           <h3>Solutions</h3>
           <a href="solutions.html#lead-gen">Lead Generation</a><a href="solutions.html#support">Support Automation</a><a href="solutions.html#finance">Data &amp; Finance</a><a href="solutions.html#recruitment">Recruitment</a>
         </div>
       </div>
-      <div class="container footer-bottom">
+      <div class="site-footer-inner site-footer-bottom">
         <span>© 2026 Byvo All rights reserved.</span>
-        <span class="footer-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span>
+        <span class="site-footer-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span>
       </div>
     </footer>
 
     <script>
-      // js/theme.js 와 같은 키·속성을 씁니다. 페이지를 오가도 모드가 유지됩니다.
-      const THEME_KEY = "byvo_theme_preference";
-      const themeToggle = document.querySelector(".theme-toggle");
-      const setTheme = (theme) => {
-        document.documentElement.setAttribute("data-theme", theme);
-        themeToggle.setAttribute("aria-pressed", String(theme === "light"));
-        themeToggle.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
-        document.querySelectorAll("img[data-dark][data-light]").forEach((image) => {
-          image.src = image.dataset[theme];
-        });
-        localStorage.setItem(THEME_KEY, theme);
-      };
-
-      setTheme(document.documentElement.getAttribute("data-theme") || "dark");
-
-      themeToggle.addEventListener("click", () => {
-        setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
-      });
-
+      // 테마 토글은 js/site-chrome.js 가 처리합니다.
       document.querySelectorAll(".accordion-item").forEach((item) => {
         item.addEventListener("click", () => item.classList.toggle("open"));
       });
@@ -452,5 +437,6 @@
         revealEls.forEach((el) => el.classList.add("visible"));
       }
     </script>
+      <script src="js/site-chrome.js"></script>
   </body>
 </html>

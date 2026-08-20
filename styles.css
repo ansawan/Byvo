@@ -100,179 +100,6 @@ img {
   width: min(800px, calc(100% - 38.4px));
 }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  height: 72px;
-  display: flex;
-  align-items: center;
-  background: var(--header-bg);
-  backdrop-filter: blur(14.4px);
-  transition: background 180ms ease;
-}
-
-.nav-shell {
-  width: min(960px, calc(100% - 38.4px));
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 19.2px;
-}
-
-.logo-link img,
-.footer-brand img {
-  width: 92.8px;
-  height: auto;
-}
-
-[data-theme="light"] .logo-link img,
-[data-theme="light"] .footer-brand img {
-  filter: invert(1);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 25.6px;
-  color: var(--soft);
-  font-size: 12.8px;
-}
-
-.nav-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6.4px;
-}
-
-.nav-icon {
-  width: 12.8px;
-  height: 12.8px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.nav-links a.is-active {
-  color: var(--text);
-}
-
-/* 서비스 드롭다운 — 상단 내비의 6개 상세 페이지 */
-.nav-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.nav-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%) translateY(4.8px);
-  z-index: 30;
-  min-width: 208px;
-  padding: 6.4px;
-  display: grid;
-  gap: 1.6px;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
-}
-
-/* 트리거와 패널 사이 간격을 덮어 hover 가 끊기지 않게 */
-.nav-dropdown::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -9.6px;
-  height: 9.6px;
-}
-
-/* Figma Elevation/2 — 그림자는 Light 모드 전용 */
-[data-theme="light"] .nav-dropdown {
-  background: var(--panel-strong);
-  box-shadow:
-    0 3.2px 6.4px -1.6px rgba(11, 26, 28, 0.08),
-    0 1.6px 3.2px -0.8px rgba(11, 26, 28, 0.06);
-}
-
-.nav-item:hover .nav-dropdown,
-.nav-item:focus-within .nav-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(-50%) translateY(0);
-}
-
-.nav-dropdown a {
-  display: block;
-  padding: 6.4px 9.6px;
-  border-radius: 6.4px;
-  color: var(--soft);
-  white-space: nowrap;
-  transition: background 140ms ease, color 140ms ease;
-}
-
-.nav-dropdown a:hover,
-.nav-dropdown a:focus-visible {
-  background: var(--panel);
-  color: var(--cyan-text);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 9.6px;
-}
-
-.theme-toggle {
-  position: relative;
-  display: inline-grid;
-  width: 43.2px;
-  height: 43.2px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--panel);
-  color: var(--soft);
-  cursor: pointer;
-}
-
-.theme-icon {
-  position: absolute;
-  width: 17.6px;
-  height: 17.6px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: opacity 160ms ease, transform 160ms ease;
-}
-
-/* 다크에서는 해(= 누르면 라이트로), 라이트에서는 달을 보입니다.
-   구 페이지의 js/theme.js 와 같은 관례입니다. */
-.theme-icon.moon {
-  opacity: 0;
-  transform: scale(0.72) rotate(-30deg);
-}
-
-[data-theme="light"] .theme-icon.sun {
-  opacity: 0;
-  transform: scale(0.72) rotate(30deg);
-}
-
-[data-theme="light"] .theme-icon.moon {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-}
-
 .button {
   display: inline-flex;
   min-height: 47.2px;
@@ -306,31 +133,22 @@ img {
   overflow: hidden;
   isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
-    radial-gradient(circle at 85% 10%, rgba(0, 198, 224, 0.38), rgba(0, 85, 98, 0.05) 30%, rgba(0, 0, 0, 0) 57%),
-    radial-gradient(circle at 43% 78%, rgba(0, 198, 224, 0.35), rgba(0, 85, 98, 0.07) 24%, rgba(0, 0, 0, 0) 52%),
     #000;
 }
 
 .hero.glow-section {
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
-    url("assets/hero-bg.png") center / cover no-repeat,
     #000;
 }
 
 .final-cta.glow-section {
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
-    url("assets/hero-bg.png") center / cover no-repeat,
     #000;
 }
 
 [data-theme="light"] .hero.glow-section,
 [data-theme="light"] .final-cta.glow-section {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, var(--bg) 100%),
-    url("assets/hero-bg-light.png") center / cover no-repeat,
     var(--bg);
 }
 
@@ -340,7 +158,6 @@ img {
   inset: -180px -120px;
   z-index: -2;
   background:
-    linear-gradient(115deg, transparent 20%, rgba(0, 198, 224, 0.13) 28%, transparent 41%),
     linear-gradient(145deg, transparent 52%, rgba(0, 198, 224, 0.08) 65%, transparent 76%);
   opacity: 0.9;
 }
@@ -936,61 +753,9 @@ h2 {
   justify-content: flex-start;
 }
 
-.footer {
-  padding: 256px 0 20.8px;
-  background: var(--bg);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 305.6px repeat(3, 1fr);
-  gap: 19.2px;
-  padding-bottom: 19.2px;
-}
-
 .footer p,
-.footer a {
-  color: var(--muted);
-  font-size: 11.2px;
-  line-height: 1.4;
-}
-
-.footer-brand {
-  display: grid;
-  gap: 19.2px;
-}
-
-.footer h3 {
-  margin: 0 0 12.8px;
-  font-size: 16px;
-}
-
-.footer a {
-  display: block;
-  margin-bottom: 6.4px;
-  color: var(--soft);
-}
-
-.footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid var(--line);
-  padding-top: 19.2px;
-  color: var(--muted);
-  font-size: 9.6px;
-}
-
-.footer-legal {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 19.2px;
-  white-space: nowrap;
-}
 
 @media (max-width: 784px) {
-  .nav-links {
-    display: none;
-  }
 
   h1,
   .final-cta h2 {
@@ -1027,9 +792,6 @@ h2 {
   .use-case-grid,
   .service-row,
   .service-row.reverse,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
 
   .service-row.reverse .service-copy,
   .service-row.reverse img {
@@ -1041,25 +803,11 @@ h2 {
     height: auto;
   }
 
-  .footer-grid {
-    gap: 32px;
-  }
 }
 
 @media (max-width: 512px) {
   .container,
   .narrow,
-  .nav-shell {
-    width: min(100% - 25.6px, 960px);
-  }
-
-  .site-header {
-    height: 59.2px;
-  }
-
-  .site-header .button {
-    display: none;
-  }
 
   h1,
   .final-cta h2 {
@@ -1116,10 +864,6 @@ h2 {
     width: 100%;
   }
 
-  .footer-bottom {
-    flex-direction: column;
-    gap: 12.8px;
-  }
 }
 
 /* ==========================================================================

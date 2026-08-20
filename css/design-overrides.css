@@ -138,26 +138,12 @@
   background-color: rgba(0, 198, 224, 0.08);
   border-color: rgba(0, 198, 224, 0.25);
   color: #016A74;                         /* text/brand         cyan/700 */
-  box-shadow: 0 0 15px rgba(0, 198, 224, 0.1);
+  box-shadow: 0 0 12px rgba(0, 198, 224, 0.1);
 }
 
 [data-theme="light"] .badge-dot {
   background-color: #00707A;              /* border/brand       cyan/600 */
-  box-shadow: 0 0 8px rgba(0, 198, 224, 0.4);   /* Glow/Brand */
-}
-
-/* --------------------------------------------------------------------------
-   6. 표시 배율 — 홈과 크기 맞추기 (임시)
-   --------------------------------------------------------------------------
-   홈 styles.css 는 px 값을 직접 0.8배로 줄여 두었습니다. 구 페이지는
-   css/style.css 를 수정하지 않는 것이 원칙이라 zoom 으로 같은 배율을 냅니다.
-
-   ⚠️ zoom 은 미디어 쿼리에 적용되지 않습니다. css/style.css 의 브레이크포인트
-      7개는 여전히 원래 뷰포트 폭에서 동작하므로, 반응형 전환 지점이 홈과
-      약간 다릅니다. 마크업 통일로 styles.css 로 넘어가면 이 블록은 삭제합니다.
-   -------------------------------------------------------------------------- */
-body {
-  zoom: 0.8;
+  box-shadow: 0 0 6.4px rgba(0, 198, 224, 0.4);   /* Glow/Brand */
 }
 
 /* --------------------------------------------------------------------------
@@ -188,108 +174,22 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   8. 헤더 — 홈 헤더와 같은 스펙
-   --------------------------------------------------------------------------
-   ⚠️ 이 페이지들에는 body { zoom: 0.8 } 이 걸려 있습니다.
-      따라서 여기 값은 홈의 실측값 ÷ 0.8, 즉 Figma 실값을 씁니다.
-      예) 헤더 높이 홈 72px → 여기 90px (90 × 0.8 = 72)
-   -------------------------------------------------------------------------- */
-:root {
-  --soft: #E8EEF2;                        /* text/secondary     mint/100 */
-}
-
-[data-theme="light"] {
-  --soft: #35494B;                        /* text/secondary     mint/600 */
-}
-
-.navbar {
-  z-index: 20;
-  background-color: var(--nav-bg);
-  backdrop-filter: blur(18px);
-  border-bottom: 0;
-}
-
-/* 홈 헤더에는 하단 그라디언트 라인이 없습니다 */
-.navbar::after {
-  display: none;
-}
-
-.nav-container {
-  width: min(1200px, calc(100% - 48px));
-  max-width: none;
-  height: 90px;
-  margin: 0 auto;
-  padding-left: 0;
-  padding-right: 0;
-  gap: 24px;
-}
-
-.logo-wrapper img {
-  display: block;
-  width: 116px;
-  height: auto;
-}
-
-[data-theme="light"] .logo-wrapper img {
-  filter: invert(1);
-}
-
-.nav-links {
-  gap: 32px;
-}
-
-.nav-link {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--soft);
-}
-
-.nav-link.active {
-  color: var(--text-main);
-}
-
-.theme-toggle-btn {
-  width: 54px;
-  height: 54px;
-  background: var(--bg-raised);
-  border: 1px solid var(--bg-border);
-  color: var(--soft);
-}
-
-.theme-toggle-btn svg {
-  width: 22px;
-  height: 22px;
-}
-
-.nav-actions .btn-primary {
-  min-height: 54px;
-  padding: 16px 32px;
-  font-size: 18px;
-  box-shadow: 0 0 28px rgba(0, 198, 224, 0.18);
-}
-
-/* 홈 CTA 에는 화살표가 없습니다 */
-.nav-actions .btn-arrow {
-  display: none;
-}
-
-/* --------------------------------------------------------------------------
    9. 배지 — 홈의 "AI Automation Agency Built for Operators" 스펙
    --------------------------------------------------------------------------
    구버전 .pill-badge 는 반투명 시안 채움 + 테두리 + 글로우 + 모노 대문자였습니다.
    홈 배지(.hero .badge)는 솔리드 teal/600 알약에 테두리·글로우 없음, 본문 서체이고
    Dark/Light 양쪽에서 같은 색을 씁니다. 그래서 토큰이 아니라 실값을 씁니다.
-   크기는 홈 실측값 ÷ 0.8 (zoom 보정).
+   크기는 홈과 같은 실값입니다.
    -------------------------------------------------------------------------- */
 .pill-badge {
   gap: 0;
-  padding: 6px 18px;
+  padding: 4.8px 14.4px;
   background-color: #002C32;              /* surface/raised     teal/600 */
   border: 0;
   box-shadow: none;
   color: #E8EEF2;                         /* text/secondary     mint/100 */
   font-family: inherit;
-  font-size: 17px;
+  font-size: 13.6px;
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.6;
@@ -304,115 +204,4 @@ body {
 /* 홈 배지에는 점이 없습니다 */
 .pill-badge .badge-dot {
   display: none;
-}
-
-/* --------------------------------------------------------------------------
-   10. 푸터 — 홈 푸터와 같은 스펙
-   --------------------------------------------------------------------------
-   구버전은 글래스 배경 + 상단 보더, 홈은 캔버스 배경에 보더 없음입니다.
-   값은 홈 실측값 ÷ 0.8 (zoom 보정).
-   -------------------------------------------------------------------------- */
-.footer {
-  background-color: var(--bg-main);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border-top: 0;
-  padding-top: 320px;
-  padding-bottom: 26px;
-}
-
-.footer .footer-grid {
-  grid-template-columns: 382px repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 24px;
-}
-
-.footer .logo-wrapper img {
-  display: block;
-  width: 116px;
-  height: auto;
-  margin-bottom: 24px;
-}
-
-[data-theme="light"] .footer .logo-wrapper img {
-  filter: invert(1);
-}
-
-.footer-col-title {
-  margin-bottom: 16px;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.footer-link {
-  color: var(--text-muted);               /* text/tertiary — 모드별로 바뀌는 토큰 */
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.footer-bottom {
-  padding-top: 24px;
-  border-top: 1px solid var(--bg-border); /* border/strong */
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-/* --------------------------------------------------------------------------
-   11. 서비스 드롭다운 — 홈의 단순 목록형으로
-   --------------------------------------------------------------------------
-   구버전은 680px 2열 메가 메뉴(아이콘 + 설명), 홈은 이름만 있는 한 줄 목록입니다.
-   아이콘 박스와 설명은 숨기고 목록형으로 맞춥니다.
-   값은 홈 실측값 ÷ 0.8 (zoom 보정).
-   -------------------------------------------------------------------------- */
-.mega-dropdown {
-  width: auto;
-  min-width: 260px;
-  padding: 8px;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2px;
-  background-color: var(--bg-raised);
-  border: 1px solid var(--bg-border);
-  border-radius: 16px;
-  box-shadow: none;
-  transform: translateX(-50%) translateY(6px);
-}
-
-/* Figma Elevation/2 — 그림자는 Light 모드 전용 */
-[data-theme="light"] .mega-dropdown {
-  box-shadow:
-    0 4px 8px -2px rgba(11, 26, 28, 0.08),
-    0 2px 4px -1px rgba(11, 26, 28, 0.06);
-}
-
-.mega-item {
-  display: block;
-  gap: 0;
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 8px;
-}
-
-.mega-item:hover {
-  background-color: rgba(0, 198, 224, 0.08);
-}
-
-/* 홈 드롭다운에는 아이콘과 설명이 없습니다 */
-.mega-icon-box,
-.mega-desc {
-  display: none;
-}
-
-.mega-title {
-  margin-bottom: 0;
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 400;
-  color: var(--soft);
-  white-space: nowrap;
-}
-
-.mega-item:hover .mega-title {
-  color: var(--accent);
 }
