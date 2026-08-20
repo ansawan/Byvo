@@ -159,3 +159,116 @@
 body {
   zoom: 0.8;
 }
+
+/* --------------------------------------------------------------------------
+   7. 히어로 배경 — 노드 애니메이션 대신 홈과 같은 이미지
+   --------------------------------------------------------------------------
+   node-field 캔버스는 각 페이지 마크업에서 제거했습니다.
+   -------------------------------------------------------------------------- */
+.glow-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
+    url("../assets/hero-bg.png") center / cover no-repeat,
+    #000;
+}
+
+[data-theme="light"] .glow-section {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, var(--bg-main) 100%),
+    url("../assets/hero-bg-light.png") center / cover no-repeat,
+    var(--bg-main);
+}
+
+/* 이미지가 배경을 맡으므로 기존 radial glow 는 끕니다 */
+.glow-section .hero-glow-bg {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   8. 헤더 — 홈 헤더와 같은 스펙
+   --------------------------------------------------------------------------
+   ⚠️ 이 페이지들에는 body { zoom: 0.8 } 이 걸려 있습니다.
+      따라서 여기 값은 홈의 실측값 ÷ 0.8, 즉 Figma 실값을 씁니다.
+      예) 헤더 높이 홈 72px → 여기 90px (90 × 0.8 = 72)
+   -------------------------------------------------------------------------- */
+:root {
+  --soft: #E8EEF2;                        /* text/secondary     mint/100 */
+}
+
+[data-theme="light"] {
+  --soft: #35494B;                        /* text/secondary     mint/600 */
+}
+
+.navbar {
+  z-index: 20;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  border-bottom: 0;
+}
+
+/* 홈 헤더에는 하단 그라디언트 라인이 없습니다 */
+.navbar::after {
+  display: none;
+}
+
+.nav-container {
+  width: min(1200px, calc(100% - 48px));
+  max-width: none;
+  height: 90px;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+  gap: 24px;
+}
+
+.logo-wrapper img {
+  display: block;
+  width: 116px;
+  height: auto;
+}
+
+[data-theme="light"] .logo-wrapper img {
+  filter: invert(1);
+}
+
+.nav-links {
+  gap: 32px;
+}
+
+.nav-link {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--soft);
+}
+
+.nav-link.active {
+  color: var(--text-main);
+}
+
+.theme-toggle-btn {
+  width: 54px;
+  height: 54px;
+  background: var(--bg-raised);
+  border: 1px solid var(--bg-border);
+  color: var(--soft);
+}
+
+.theme-toggle-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-actions .btn-primary {
+  min-height: 54px;
+  padding: 16px 32px;
+  font-size: 18px;
+  box-shadow: 0 0 28px rgba(0, 198, 224, 0.18);
+}
+
+/* 홈 CTA 에는 화살표가 없습니다 */
+.nav-actions .btn-arrow {
+  display: none;
+}

@@ -256,17 +256,19 @@ body.light-mode .nav-dropdown {
   transition: opacity 160ms ease, transform 160ms ease;
 }
 
-.theme-icon.sun {
+/* 다크에서는 해(= 누르면 라이트로), 라이트에서는 달을 보입니다.
+   구 페이지의 js/theme.js 와 같은 관례입니다. */
+.theme-icon.moon {
   opacity: 0;
   transform: scale(0.72) rotate(-30deg);
 }
 
-body.light-mode .theme-icon.moon {
+body.light-mode .theme-icon.sun {
   opacity: 0;
   transform: scale(0.72) rotate(30deg);
 }
 
-body.light-mode .theme-icon.sun {
+body.light-mode .theme-icon.moon {
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
