@@ -8,8 +8,10 @@
   --text: #ffffff;
   --muted: #c6d6d5;
   --soft: #e8eef2;
-  --cyan: #00c6e0;
-  --cyan-deep: #005562;
+  --cyan: #00c6e0;                        /* surface/brand       cyan/400 */
+  --cyan-text: #00c6e0;                   /* text/brand          cyan/400 */
+  --cyan-border: #00c6e0;                 /* border/brand        cyan/400 */
+  --cyan-deep: #005562;                   /* cyan/800 */
   --header-bg: rgba(0, 16, 18, 0.9);
   --card-icon-bg: #1c3336;
   --metric-bg: rgba(255, 255, 255, 0.05);
@@ -17,20 +19,22 @@
 }
 
 body.light-mode {
-  --bg: #f6fbfb;
-  --bg-soft: #e9f6f7;
-  --panel: rgba(0, 85, 98, 0.08);
-  --panel-strong: rgba(255, 255, 255, 0.84);
-  --line: rgba(0, 85, 98, 0.14);
-  --line-strong: rgba(0, 85, 98, 0.24);
-  --text: #071f23;
-  --muted: #49666b;
-  --soft: #12363c;
-  --cyan: #00aeca;
-  --cyan-deep: #005562;
-  --header-bg: rgba(246, 251, 251, 0.9);
-  --card-icon-bg: #d8f4f7;
-  --metric-bg: rgba(0, 85, 98, 0.06);
+  --bg: #ffffff;                          /* background/canvas   base/white */
+  --bg-soft: #f2f7f7;                     /* background/subtle   mint/50 */
+  --panel: #dff5f3;                       /* surface/brand-subtle */
+  --panel-strong: #ffffff;                /* surface/default     base/white */
+  --line: rgba(11, 26, 28, 0.12);         /* border/default      mint/700 12% */
+  --line-strong: #c6d6d5;                 /* border/strong       mint/300 */
+  --text: #001012;                        /* text/primary        teal/950 */
+  --muted: #6c7475;                       /* text/tertiary       mint/500 */
+  --soft: #35494b;                        /* text/secondary      mint/600 */
+  --cyan: #00c6e0;                        /* surface/brand       cyan/400 */
+  --cyan-text: #016a74;                   /* text/brand          cyan/700 */
+  --cyan-border: #00707a;                 /* border/brand        cyan/600 */
+  --cyan-deep: #005562;                   /* cyan/800 */
+  --header-bg: rgba(255, 255, 255, 0.9);  /* canvas 90% — nav glass */
+  --card-icon-bg: #e8eef2;                /* surface/overlay     mint/100 */
+  --metric-bg: rgba(11, 26, 28, 0.04);    /* surface/alpha-muted mint/700 4% */
 }
 
 * {
@@ -202,8 +206,8 @@ body.light-mode .theme-icon.sun {
 }
 
 .button-outline {
-  border: 1px solid var(--cyan);
-  color: var(--cyan);
+  border: 1px solid var(--cyan-border);
+  color: var(--cyan-text);
 }
 
 .glow-section {
@@ -447,7 +451,7 @@ h2 {
   place-items: center;
   border-radius: 999px;
   background: var(--card-icon-bg);
-  color: var(--cyan);
+  color: var(--cyan-text);
   margin-bottom: 16px;
 }
 
@@ -515,7 +519,7 @@ h2 {
 .service-copy span {
   display: block;
   margin-bottom: 20px;
-  color: var(--cyan);
+  color: var(--cyan-text);
   font-size: 14px;
   font-weight: 700;
   text-transform: uppercase;
@@ -528,7 +532,7 @@ h2 {
 .service-copy a {
   display: inline-block;
   margin-top: 48px;
-  color: var(--cyan);
+  color: var(--cyan-text);
   font-size: 14px;
   font-weight: 700;
 }
@@ -607,7 +611,7 @@ h2 {
 }
 
 body.light-mode .use-case-grid article {
-  background: rgba(0, 85, 98, 0.08);
+  background: var(--panel);                    /* surface/brand-subtle */
 }
 
 body.light-mode .use-case-grid h3 {
@@ -620,7 +624,7 @@ body.light-mode .case-number {
 }
 
 body.light-mode .case-tags span {
-  background: rgba(0, 85, 98, 0.12);
+  background: rgba(11, 26, 28, 0.05);          /* surface/alpha-light  mint/700 5% */
 }
 
 .process-band,
@@ -644,7 +648,7 @@ body.light-mode .case-tags span {
 .step-strip strong {
   display: block;
   margin-bottom: 14px;
-  color: var(--cyan);
+  color: var(--cyan-text);
   font-size: 48px;
   line-height: 1.1;
   font-weight: 400;
@@ -694,7 +698,7 @@ body.light-mode .case-tags span {
 
 .testimonial-grid span {
   margin-top: 6px;
-  color: var(--cyan);
+  color: var(--cyan-text);
   font-size: 16px;
   line-height: 1.2;
   text-transform: uppercase;
