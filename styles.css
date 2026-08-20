@@ -12,6 +12,7 @@
   --cyan-text: #00c6e0;                   /* text/brand          cyan/400 */
   --cyan-border: #00c6e0;                 /* border/brand        cyan/400 */
   --cyan-deep: #005562;                   /* cyan/800 */
+  --brand-gradient: linear-gradient(90deg, #00CEE0, #00A6BE);   /* cyan/300 → cyan/500 · 다크 위 10.1:1 → 6.7:1 */
   --header-bg: rgba(0, 16, 18, 0.9);
   --card-icon-bg: #1c3336;
   --metric-bg: rgba(255, 255, 255, 0.05);
@@ -32,6 +33,7 @@ body.light-mode {
   --cyan-text: #016a74;                   /* text/brand          cyan/700 */
   --cyan-border: #00707a;                 /* border/brand        cyan/600 */
   --cyan-deep: #005562;                   /* cyan/800 */
+  --brand-gradient: linear-gradient(90deg, #005562, #00707A);   /* cyan/800 → cyan/600 · 흰 배경 위 8.5:1 → 5.8:1 */
   --header-bg: rgba(255, 255, 255, 0.9);  /* canvas 90% — nav glass */
   --card-icon-bg: #e8eef2;                /* surface/overlay     mint/100 */
   --metric-bg: rgba(11, 26, 28, 0.04);    /* surface/alpha-muted mint/700 4% */
@@ -350,7 +352,7 @@ h1 {
 h1 span,
 h2 span,
 .final-cta h2 span {
-  background: linear-gradient(90deg, var(--cyan-deep), var(--cyan));
+  background: var(--brand-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
