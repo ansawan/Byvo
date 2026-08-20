@@ -1114,3 +1114,57 @@ body.light-mode .case-tags span {
     gap: 12.8px;
   }
 }
+
+/* ==========================================================================
+   스크롤 등장 모션
+   --------------------------------------------------------------------------
+   구 페이지(css/style.css + js/main.js)와 같은 클래스·타이밍입니다.
+   거리 값은 이 파일의 0.8 배율에 맞춰 줄였습니다.
+   IntersectionObserver 가 .visible 을 붙이면 재생됩니다.
+   ========================================================================== */
+.fade-up {
+  opacity: 0;
+  transform: perspective(800px) rotateX(16deg) translateY(36px) translateZ(-16px) scale(0.95);
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-down {
+  opacity: 0;
+  transform: perspective(800px) rotateX(-16deg) translateY(-36px) translateZ(-16px) scale(0.95);
+  transform-origin: center top;
+  will-change: transform, opacity;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scale-up {
+  opacity: 0;
+  transform: perspective(800px) rotateX(20deg) scale(0.88) translateZ(-48px);
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up.visible,
+.fade-down.visible,
+.scale-up.visible {
+  opacity: 1;
+  transform: perspective(800px) rotateX(0deg) translateY(0) scale(1) translateZ(0);
+}
+
+.delay-1 { transition-delay: 0.08s; }
+.delay-2 { transition-delay: 0.16s; }
+.delay-3 { transition-delay: 0.24s; }
+.delay-4 { transition-delay: 0.32s; }
+.delay-5 { transition-delay: 0.40s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .fade-down,
+  .scale-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
