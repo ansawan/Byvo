@@ -1,150 +1,10 @@
-
 /* ==========================================================================
-   BYVO — DESIGN OVERRIDES  ·  Figma 디자인 시스템 리테마
+   BYVO — DESIGN OVERRIDES (구버전 12개 페이지 전용)
    --------------------------------------------------------------------------
-   css/style.css 다음에 로드되어, 구버전 페이지 12개의 팔레트와 서체를
-   Figma 디자인 시스템(= 홈 styles.css)에 맞춥니다.
-   css/style.css 와 js/ 는 수정하지 않습니다.
-
-   토큰 대응은 디자인.md 2장(Semantic Color)을 따릅니다.
-
-   구조 메모 — css/style.css 의 테마 바인딩은 대부분 var(--프리미티브)를
-   참조하므로, :root 의 프리미티브만 덮으면 Dark/Light 양쪽이 함께 따라옵니다.
-   값이 하드코딩된 바인딩만 각 모드 블록에서 따로 덮습니다.
+   토큰 · 리셋 · 타이포 · 컨테이너는 css/base.css 가 단독으로 소유합니다.
+   여기에는 css/style.css 에만 있는 규칙 중, 구버전 값이 하드코딩되어
+   토큰으로 덮이지 않는 것들만 남깁니다.
    ========================================================================== */
-
-/* ==========================================================================
-   1. 프리미티브 — 여기만 바꾸면 두 모드가 함께 움직입니다
-   ========================================================================== */
-:root {
-  /* --- Dark 계열 --- */
-  --ink: #001012;                 /* background/canvas  dark   teal/950 */
-  --ink-raised: #002C32;          /* surface/raised     dark   teal/600 */
-  --ink-border: #005562;          /* border/strong      dark   cyan/800 */
-
-  /* --- Light 계열 --- */
-  --paper: #FFFFFF;               /* background/canvas  light  base/white */
-  --paper-raised: #F2F7F7;        /* background/subtle  light  mint/50 */
-  --paper-border: #C6D6D5;        /* border/strong      light  mint/300 */
-
-  /* --- 브랜드 --- */
-  --teal-accent: #00C6E0;         /* surface/brand             cyan/400 */
-  --blue-accent: #005562;         /* 그라디언트 짝              cyan/800 */
-  --gradient-accent: linear-gradient(135deg, #005562 0%, #00C6E0 100%);
-  --mint: #00C6E0;                /* cyan/400 */
-  --mint-dim: #00707A;            /* cyan/600 */
-  --mint-glow: rgba(0, 198, 224, 0.25);   /* Glow/Brand */
-  --mint-subtle: rgba(0, 198, 224, 0.08);
-
-  /* --- 텍스트 --- */
-  --text-dark: #FFFFFF;           /* text/primary       dark   base/white */
-  --text-light: #001012;          /* text/primary       light  teal/950 */
-  --muted: #C6D6D5;               /* text/tertiary      dark   mint/300 */
-
-  /* --- 서체 — 홈과 동일 --- */
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Google Sans Code', ui-monospace, SFMono-Regular, monospace;
-}
-
-/* ==========================================================================
-   2. Dark 모드 — css/style.css 에서 값이 하드코딩된 바인딩만
-   ========================================================================== */
-:root {
-  --bg-glass: rgba(0, 16, 18, 0.9);       /* canvas 90% — 내비 글래스 */
-  --nav-bg: rgba(0, 16, 18, 0.9);
-  --accent-hover: #00CEE0;                /* cyan/300 */
-  --card-bg: #04292F;                     /* surface/default    teal/700 */
-  --diagram-bg: #1C3336;                  /* surface/overlay    teal/500 */
-  --diagram-border: rgba(198, 214, 213, 0.12);  /* border/default  mint/300 12% */
-
-  /* 버튼 — 홈과 동일하게 솔리드 브랜드 fill */
-  --btn-primary-bg: #00C6E0;              /* surface/brand      cyan/400 */
-  --btn-primary-text: #0B1A1C;            /* text/on-brand      mint/700 */
-  --btn-primary-hover: #00CEE0;           /* cyan/300 */
-
-  --btn-secondary-border: #00C6E0;        /* border/brand       cyan/400 */
-  --btn-secondary-text: #00C6E0;          /* text/brand         cyan/400 */
-  --btn-secondary-hover-border: #00CEE0;  /* cyan/300 */
-
-  /* 장식 그라디언트 — 다크에서 읽히는 구간만 (cyan/300 → cyan/500) */
-  --brand-gradient: linear-gradient(90deg, #00CEE0, #00A6BE);
-}
-
-/* ==========================================================================
-   3. Light 모드
-   --------------------------------------------------------------------------
-   ⚠️ :root 에서 덮은 값은 Light 에도 그대로 상속됩니다.
-      Light 에서 달라야 하는 토큰은 반드시 이 블록에도 적어야 합니다.
-   ========================================================================== */
-[data-theme="light"] {
-  --bg-glass: rgba(255, 255, 255, 0.9);
-  --nav-bg: rgba(255, 255, 255, 0.9);
-  --text-muted: #6C7475;                  /* text/tertiary      mint/500 */
-  --accent: #016A74;                      /* text/brand         cyan/700 */
-  --accent-hover: #005562;                /* cyan/800 */
-  --card-bg: #FFFFFF;                     /* surface/default    base/white */
-  --card-hover-border: #00707A;           /* border/brand       cyan/600 */
-  --diagram-bg: #E8EEF2;                  /* surface/overlay    mint/100 */
-  --diagram-border: rgba(11, 26, 28, 0.12);     /* border/default  mint/700 12% */
-
-  /* 버튼 — fill 과 on-brand 텍스트는 Figma 상 두 모드 동일 */
-  --btn-primary-bg: #00C6E0;              /* surface/brand      cyan/400 */
-  --btn-primary-text: #0B1A1C;            /* text/on-brand      mint/700 */
-  --btn-primary-hover: #00CEE0;           /* cyan/300 */
-
-  --btn-secondary-border: #00707A;        /* border/brand       cyan/600 */
-  --btn-secondary-text: #016A74;          /* text/brand         cyan/700 */
-  --btn-secondary-hover-border: #00707A;  /* cyan/600 */
-
-  /* 장식 그라디언트 — 흰 배경에서 읽히는 구간만 (cyan/800 → cyan/600) */
-  --brand-gradient: linear-gradient(90deg, #005562, #00707A);
-}
-
-/* ==========================================================================
-   4. 컴포넌트 단위 커스텀
-   --------------------------------------------------------------------------
-   토큰으로 안 되는 것(간격, 크기, 모서리, 그림자)은 여기에 규칙을 씁니다.
-   원본 선택자를 그대로 쓰면 나중에 로드되므로 덮어써집니다.
-   ========================================================================== */
-
-/* Figma: 버튼은 항상 radius/full */
-.btn,
-.btn-primary,
-.btn-secondary {
-  border-radius: 999px;
-}
-
-/* Figma Handoff Notes 9번 — 장식 그라디언트는 토큰화 예외이므로 직접 지정합니다.
-   홈의 `h1 span` 과 동일한 브랜드 램프(cyan/800 → cyan/400)로 맞춥니다. */
-.accent-gradient-text,
-[data-theme="light"] .accent-gradient-text {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* 헤더 하단 2px 라인 */
-.navbar::after {
-  background: var(--brand-gradient);
-}
-
-/* --------------------------------------------------------------------------
-   5. Light 모드 컴포넌트 — css/style.css 에서 구버전 색이 하드코딩된 규칙들
-   -------------------------------------------------------------------------- */
-[data-theme="light"] .pill-badge {
-  background-color: rgba(0, 198, 224, 0.08);
-  border-color: rgba(0, 198, 224, 0.25);
-  color: #016A74;                         /* text/brand         cyan/700 */
-  box-shadow: 0 0 12px rgba(0, 198, 224, 0.1);
-}
-
-[data-theme="light"] .badge-dot {
-  background-color: #00707A;              /* border/brand       cyan/600 */
-  box-shadow: 0 0 6.4px rgba(0, 198, 224, 0.4);   /* Glow/Brand */
-}
-
 /* --------------------------------------------------------------------------
    7. 히어로 배경 — 노드 애니메이션 대신 홈과 같은 이미지
    --------------------------------------------------------------------------
@@ -206,39 +66,16 @@
 }
 
 /* --------------------------------------------------------------------------
-   12. 본문 스케일 — 홈과 맞추기
+   그라디언트 텍스트
    --------------------------------------------------------------------------
-   컨테이너 폭과 히어로 헤드라인이 홈과 달라 페이지를 오갈 때 크기가 바뀌어 보입니다.
-   홈 styles.css 와 같은 식을 씁니다.
+   css/style.css 는 구버전 파랑(#22D3EE → #3B82F6)을 하드코딩합니다.
+   Figma Handoff Notes 9번대로 장식 그라디언트는 토큰화 예외이지만,
+   브랜드 램프는 --brand-gradient 하나로 관리합니다.
    -------------------------------------------------------------------------- */
-.container {
-  width: min(960px, calc(100% - 38.4px));
-  max-width: none;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-h1 {
-  font-size: clamp(46.4px, 3.36vw, 64px);   /* Display/D1 — 홈과 동일 */
-}
-
-h2 {
-  font-size: 48px;                          /* Display/D2 — 홈과 동일 */
-  line-height: 1.2;
-  font-weight: 800;
-}
-
-h3 {
-  font-size: 19.2px;                        /* Heading/H3 */
-  line-height: 1.2;
-}
-
-@media (max-width: 784px) {
-  h1 {
-    font-size: 44.8px;
-  }
-
-  h2 {
-    font-size: 35.2px;
-  }
+.accent-gradient-text,
+[data-theme="light"] .accent-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }

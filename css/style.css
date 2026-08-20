@@ -6,116 +6,8 @@
 /* 1. FONT IMPORTS */
 
 /* 2. COLOR TOKENS & THEME VARIABLES */
-:root {
-  /* Default Dark Mode (Exact Figma Near-black Navy #0A0E1A) */
-  --ink: #0A0E1A;
-  --ink-raised: #0E1424;
-  --ink-border: #1E293B;
-  
-  --paper: #FAFAFC;
-  --paper-raised: #F1F5F9;
-  --paper-border: #E2E8F0;
-
-  --teal-accent: #22D3EE;
-  --blue-accent: #3B82F6;
-  --gradient-accent: linear-gradient(135deg, #22D3EE 0%, #3B82F6 100%);
-  --mint: #22D3EE;
-  --mint-dim: #0EA5E9;
-  --mint-glow: rgba(34, 211, 238, 0.25);
-  --mint-subtle: rgba(34, 211, 238, 0.08);
-
-  --text-dark: #F8FAFC;
-  --text-light: #0F172A;
-  --muted: #94A3B8;
-
-  /* Theme Dynamic Bindings (Default Dark) */
-  --bg-main: var(--ink);
-  --bg-raised: var(--ink-raised);
-  --bg-border: var(--ink-border);
-  --bg-glass: rgba(10, 14, 26, 0.85);
-  --text-main: var(--text-dark);
-  --text-muted: var(--muted);
-  --accent: var(--teal-accent);
-  --accent-hover: #38BDF8;
-  --card-bg: #12192C;
-  --card-border: var(--ink-border);
-  --card-hover-border: var(--teal-accent);
-  --nav-bg: rgba(10, 14, 26, 0.85);
-  
-  --btn-primary-bg: var(--gradient-accent);
-  --btn-primary-text: #0A0E1A;
-  --btn-primary-hover: linear-gradient(135deg, #38BDF8 0%, #60A5FA 100%);
-
-  --btn-secondary-bg: transparent;
-  --btn-secondary-border: var(--ink-border);
-  --btn-secondary-text: var(--text-dark);
-  --btn-secondary-hover-border: var(--teal-accent);
-
-  --diagram-bg: #162035;
-  --diagram-border: #1E293B;
-
-  --hero-glow-opacity: 0.25;
-  --node-canvas-opacity: 0.75;
-
-  /* Typography Families */
-  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
-
-[data-theme="light"] {
-  /* Light Mode Overrides (Exact Figma Light Slate & Pure White) */
-  --bg-main: var(--paper);
-  --bg-raised: var(--paper-raised);
-  --bg-border: var(--paper-border);
-  --bg-glass: rgba(250, 250, 252, 0.90);
-  --text-main: var(--text-light);
-  --text-muted: #64748B;
-  --accent: #0284C7;
-  --accent-hover: #0369A1;
-  --card-bg: #FFFFFF;
-  --card-border: var(--paper-border);
-  --card-hover-border: #0284C7;
-  --nav-bg: rgba(250, 250, 252, 0.90);
-  
-  --btn-primary-bg: var(--gradient-accent);
-  --btn-primary-text: #FFFFFF;
-  --btn-primary-hover: linear-gradient(135deg, #0284C7 0%, #2563EB 100%);
-
-  --btn-secondary-bg: transparent;
-  --btn-secondary-border: var(--paper-border);
-  --btn-secondary-text: var(--text-light);
-  --btn-secondary-hover-border: #0284C7;
-
-  --diagram-bg: #F8FAFC;
-  --diagram-border: #E2E8F0;
-
-  --hero-glow-opacity: 0.15;
-  --node-canvas-opacity: 0.6;
-}
 
 /* 3. BASE RESET & ACCESSIBILITY */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;  /* rem 값 자체를 0.8배로 줄였으므로 루트는 그대로 둡니다 */
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  background-color: var(--bg-main);
-  color: var(--text-main);
-  font-family: var(--font-body);
-  line-height: 1.6;
-  overflow-x: hidden;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
 
 /* TOP SCROLL PROGRESS BAR */
 #scroll-progress {
@@ -135,38 +27,8 @@ body {
 }
 
 /* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6.4px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--bg-border);
-  border-radius: 3.2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--mint-dim);
-}
 
 /* 4. TYPOGRAPHY CLASSES */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--text-main);
-}
-
-h1 { font-size: clamp(2rem, 4vw + 0.8rem, 3.4rem); }
-h2 { font-size: clamp(1.48rem, 2.8vw + 0.4rem, 2.2rem); }
-h3 { font-size: clamp(1.08rem, 1.6vw + 0.2rem, 1.4rem); }
-h4 { font-size: 1rem; }
-
-p {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
 
 .mono-eyebrow {
   font-family: var(--font-mono);
@@ -233,14 +95,6 @@ p {
 }
 
 /* 5. LAYOUT & CONTAINERS */
-.container {
-  width: 100%;
-  max-width: 992px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.2rem;
-  padding-right: 1.2rem;
-}
 
 .section {
   padding-top: 4.4rem;
@@ -1213,12 +1067,6 @@ p {
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
   .fade-up, .fade-down, .fade-left, .fade-right, .scale-up {
     opacity: 1 !important;
     transform: none !important;
@@ -1227,7 +1075,6 @@ p {
 
 /* 17. COMPREHENSIVE RESPONSIVE DESIGN FOR ALL DEVICES */
 @media (max-width: 960px) {
-  .container { max-width: 96%; }
   .grid-4 { grid-template-columns: repeat(3, 1fr); }
 }
 
@@ -1242,7 +1089,6 @@ p {
 }
 
 @media (max-width: 614.4px) {
-  .container { padding-left: 1rem; padding-right: 1rem; }
   .section { padding-top: 2.8rem; padding-bottom: 2.8rem; }
   .service-card-row { padding: 1.2rem; gap: 1.2rem; }
   .service-card-row.reverse-mobile { display: flex; flex-direction: column-reverse; }
@@ -1285,8 +1131,6 @@ p {
   .footer-bottom { flex-direction: column; gap: 0.8rem; text-align: center; }
   
   /* Hero & Headings */
-  h1 { font-size: clamp(1.6rem, 4.8vw + 0.4rem, 2.4rem) !important; }
-  h2 { font-size: clamp(1.28rem, 3.2vw + 0.4rem, 1.76rem) !important; }
   
   .hero-glow-bg { width: 80vw; height: 320px; }
 
@@ -1303,7 +1147,6 @@ p {
 }
 
 @media (max-width: 384px) {
-  .container { padding-left: 0.8rem; padding-right: 0.8rem; }
   
   /* Buttons full width on small screens */
   .fade-up .btn, .fade-down .btn, .hero-actions .btn, .section .btn-primary, .section .btn-secondary {
@@ -1325,7 +1168,5 @@ p {
 }
 
 @media (max-width: 288px) {
-  h1 { font-size: 1.4rem !important; }
-  h2 { font-size: 1.12rem !important; }
   .btn { font-size: 0.7rem; padding: 0.52rem 1rem; }
 }

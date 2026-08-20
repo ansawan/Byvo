@@ -16,90 +16,6 @@
    배율을 바꾸려면 px·vw 값을 일괄 재계산해야 합니다.
    ========================================================================== */
 
-:root {
-  --bg: #001012;
-  --bg-soft: #001c20;
-  --panel: rgba(5, 60, 68, 0.24);
-  --panel-strong: rgba(0, 85, 98, 0.18);
-  --line: rgba(198, 214, 213, 0.12);
-  --line-strong: #005562;
-  --text: #ffffff;
-  --muted: #c6d6d5;
-  --soft: #e8eef2;
-  --cyan: #00c6e0;                        /* surface/brand       cyan/400 */
-  --cyan-text: #00c6e0;                   /* text/brand          cyan/400 */
-  --cyan-border: #00c6e0;                 /* border/brand        cyan/400 */
-  --cyan-deep: #005562;                   /* cyan/800 */
-  --brand-gradient: linear-gradient(90deg, #00CEE0, #00A6BE);   /* cyan/300 → cyan/500 · 다크 위 10.1:1 → 6.7:1 */
-  --header-bg: rgba(0, 16, 18, 0.9);
-  --card-icon-bg: #1c3336;
-  --metric-bg: rgba(255, 255, 255, 0.05);
-  --radius: 12.8px;
-}
-
-[data-theme="light"] {
-  --bg: #ffffff;                          /* background/canvas   base/white */
-  --bg-soft: #f2f7f7;                     /* background/subtle   mint/50 */
-  --panel: #dff5f3;                       /* surface/brand-subtle */
-  --panel-strong: #ffffff;                /* surface/default     base/white */
-  --line: rgba(11, 26, 28, 0.12);         /* border/default      mint/700 12% */
-  --line-strong: #c6d6d5;                 /* border/strong       mint/300 */
-  --text: #001012;                        /* text/primary        teal/950 */
-  --muted: #6c7475;                       /* text/tertiary       mint/500 */
-  --soft: #35494b;                        /* text/secondary      mint/600 */
-  --cyan: #00c6e0;                        /* surface/brand       cyan/400 */
-  --cyan-text: #016a74;                   /* text/brand          cyan/700 */
-  --cyan-border: #00707a;                 /* border/brand        cyan/600 */
-  --cyan-deep: #005562;                   /* cyan/800 */
-  --brand-gradient: linear-gradient(90deg, #005562, #00707A);   /* cyan/800 → cyan/600 · 흰 배경 위 8.5:1 → 5.8:1 */
-  --header-bg: rgba(255, 255, 255, 0.9);  /* canvas 90% — nav glass */
-  --card-icon-bg: #e8eef2;                /* surface/overlay     mint/100 */
-  --metric-bg: rgba(11, 26, 28, 0.04);    /* surface/alpha-muted mint/700 4% */
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, "Google Sans Code", Arial, sans-serif;
-  letter-spacing: 0;
-  overflow-x: hidden;
-}
-
-.icon-sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-.container {
-  width: min(960px, calc(100% - 38.4px));
-  margin: 0 auto;
-}
-
-.narrow {
-  width: min(800px, calc(100% - 38.4px));
-}
-
 .button {
   display: inline-flex;
   min-height: 47.2px;
@@ -242,15 +158,6 @@ p {
   margin: 0;
 }
 
-h1 {
-  width: 100%;
-  max-width: 890.4px;
-  font-size: clamp(46.4px, 3.36vw, 64px);
-  line-height: 1.2;
-  font-weight: 800;
-  overflow-wrap: break-word;
-}
-
 .hero h1 {
   margin-bottom: clamp(22.4px, 4svh, 33.6px);
 }
@@ -318,13 +225,6 @@ h2 span,
   text-align: center;
   margin-left: auto;
   margin-right: auto;
-}
-
-h2 {
-  width: 100%;
-  font-size: 48px;
-  line-height: 1.2;
-  font-weight: 800;
 }
 
 .section-heading p {
@@ -762,10 +662,6 @@ h2 {
     font-size: 44.8px;
   }
 
-  h2 {
-    font-size: 35.2px;
-  }
-
   .hero {
     min-height: calc(100svh - 72px);
   }
@@ -812,10 +708,6 @@ h2 {
   h1,
   .final-cta h2 {
     font-size: 24px;
-  }
-
-  h2 {
-    font-size: 27.2px;
   }
 
   .hero-copy,
