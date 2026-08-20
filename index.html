@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      // 첫 페인트 전에 테마를 확정해 페이지 이동 시 깜빡임을 막습니다.
+      (function () {
+        var k = "byvo_theme_preference";
+        var t = localStorage.getItem(k) || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Byvo - AI Automation Agency</title>
@@ -397,27 +405,28 @@
       </div>
       <div class="container footer-bottom">
         <span>© 2026 Byvo All rights reserved.</span>
-        <span><a href="terms.html">Terms &amp; Conditions</a>&nbsp;&nbsp;&nbsp;<a href="privacy-policy.html">Privacy Policy</a></span>
+        <span class="footer-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span>
       </div>
     </footer>
 
     <script>
+      // js/theme.js 와 같은 키·속성을 씁니다. 페이지를 오가도 모드가 유지됩니다.
+      const THEME_KEY = "byvo_theme_preference";
       const themeToggle = document.querySelector(".theme-toggle");
-      const storedTheme = localStorage.getItem("byvo-theme");
       const setTheme = (theme) => {
-        document.body.classList.toggle("light-mode", theme === "light");
+        document.documentElement.setAttribute("data-theme", theme);
         themeToggle.setAttribute("aria-pressed", String(theme === "light"));
         themeToggle.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
         document.querySelectorAll("img[data-dark][data-light]").forEach((image) => {
           image.src = image.dataset[theme];
         });
-        localStorage.setItem("byvo-theme", theme);
+        localStorage.setItem(THEME_KEY, theme);
       };
 
-      setTheme(storedTheme || "dark");
+      setTheme(document.documentElement.getAttribute("data-theme") || "dark");
 
       themeToggle.addEventListener("click", () => {
-        setTheme(document.body.classList.contains("light-mode") ? "dark" : "light");
+        setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
       });
 
       document.querySelectorAll(".accordion-item").forEach((item) => {

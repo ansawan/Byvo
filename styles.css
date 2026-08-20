@@ -37,7 +37,7 @@
   --radius: 12.8px;
 }
 
-body.light-mode {
+[data-theme="light"] {
   --bg: #ffffff;                          /* background/canvas   base/white */
   --bg-soft: #f2f7f7;                     /* background/subtle   mint/50 */
   --panel: #dff5f3;                       /* surface/brand-subtle */
@@ -127,8 +127,8 @@ img {
   height: auto;
 }
 
-body.light-mode .logo-link img,
-body.light-mode .footer-brand img {
+[data-theme="light"] .logo-link img,
+[data-theme="light"] .footer-brand img {
   filter: invert(1);
 }
 
@@ -196,7 +196,7 @@ body.light-mode .footer-brand img {
 }
 
 /* Figma Elevation/2 — 그림자는 Light 모드 전용 */
-body.light-mode .nav-dropdown {
+[data-theme="light"] .nav-dropdown {
   background: var(--panel-strong);
   box-shadow:
     0 3.2px 6.4px -1.6px rgba(11, 26, 28, 0.08),
@@ -263,12 +263,12 @@ body.light-mode .nav-dropdown {
   transform: scale(0.72) rotate(-30deg);
 }
 
-body.light-mode .theme-icon.sun {
+[data-theme="light"] .theme-icon.sun {
   opacity: 0;
   transform: scale(0.72) rotate(30deg);
 }
 
-body.light-mode .theme-icon.moon {
+[data-theme="light"] .theme-icon.moon {
   opacity: 1;
   transform: scale(1) rotate(0deg);
 }
@@ -326,8 +326,8 @@ body.light-mode .theme-icon.moon {
     #000;
 }
 
-body.light-mode .hero.glow-section,
-body.light-mode .final-cta.glow-section {
+[data-theme="light"] .hero.glow-section,
+[data-theme="light"] .final-cta.glow-section {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, var(--bg) 100%),
     url("assets/hero-bg-light.png") center / cover no-repeat,
@@ -460,13 +460,13 @@ h2 span,
   color: rgba(198, 214, 213, 0.72);
 }
 
-body.light-mode .hero .hero-copy,
-body.light-mode .final-cta p {
+[data-theme="light"] .hero .hero-copy,
+[data-theme="light"] .final-cta p {
   color: var(--muted);
 }
 
-body.light-mode .hero,
-body.light-mode .final-cta {
+[data-theme="light"] .hero,
+[data-theme="light"] .final-cta {
   color: var(--text);
 }
 
@@ -701,20 +701,20 @@ h2 {
   text-transform: uppercase;
 }
 
-body.light-mode .use-case-grid article {
+[data-theme="light"] .use-case-grid article {
   background: var(--panel);                    /* surface/brand-subtle */
 }
 
-body.light-mode .use-case-grid h3 {
+[data-theme="light"] .use-case-grid h3 {
   color: var(--text);
 }
 
-body.light-mode .case-number {
+[data-theme="light"] .case-number {
   background: var(--text);
   color: var(--bg);
 }
 
-body.light-mode .case-tags span {
+[data-theme="light"] .case-tags span {
   background: rgba(11, 26, 28, 0.05);          /* surface/alpha-light  mint/700 5% */
 }
 
@@ -978,6 +978,13 @@ body.light-mode .case-tags span {
   padding-top: 19.2px;
   color: var(--muted);
   font-size: 9.6px;
+}
+
+.footer-legal {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 19.2px;
+  white-space: nowrap;
 }
 
 @media (max-width: 784px) {
