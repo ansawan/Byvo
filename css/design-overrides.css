@@ -1,0 +1,133 @@
+/* ==========================================================================
+   BYVO — DESIGN OVERRIDES
+   --------------------------------------------------------------------------
+   이 파일에서만 디자인을 수정합니다. css/style.css 는 절대 건드리지 않습니다.
+   style.css 다음에 로드되므로, 여기서 선언한 값이 원본을 덮어씁니다.
+
+   사용법: 바꾸고 싶은 줄의 주석 기호를 풀고 값만 교체하세요.
+   되돌리려면 다시 주석 처리하면 원본 디자인으로 돌아갑니다.
+
+   ※ 웹폰트를 추가하려면 @import 는 반드시 이 파일 최상단(아래 위치)에 둘 것.
+   ========================================================================== */
+
+/* @import url('https://fonts.googleapis.com/css2?family=...&display=swap'); */
+
+
+/* ==========================================================================
+   1. 기본 팔레트 — 브랜드 색을 통째로 바꿀 때 여기부터
+   ========================================================================== */
+:root {
+  /* --- 다크 계열 원본값 --- */
+  /* --ink:            #0A0E1A; */  /* 페이지 배경 */
+  /* --ink-raised:     #0E1424; */  /* 한 단계 올라온 면 */
+  /* --ink-border:     #1E293B; */
+
+  /* --- 라이트 계열 원본값 --- */
+  /* --paper:          #FAFAFC; */
+  /* --paper-raised:   #F1F5F9; */
+  /* --paper-border:   #E2E8F0; */
+
+  /* --- 액센트 (브랜드 컬러) 원본값 --- */
+  /* --teal-accent:    #22D3EE; */
+  /* --blue-accent:    #3B82F6; */
+  /* --gradient-accent: linear-gradient(135deg, #22D3EE 0%, #3B82F6 100%); */
+  /* --mint:           #22D3EE; */
+  /* --mint-dim:       #0EA5E9; */
+  /* --mint-glow:      rgba(34, 211, 238, 0.25); */  /* 발광 효과 */
+  /* --mint-subtle:    rgba(34, 211, 238, 0.08); */  /* 옅은 배경 틴트 */
+
+  /* --- 텍스트 원본값 --- */
+  /* --text-dark:      #F8FAFC; */  /* 어두운 배경 위 글자 */
+  /* --text-light:     #0F172A; */  /* 밝은 배경 위 글자 */
+  /* --muted:          #94A3B8; */
+
+  /* --- 타이포그래피 원본값 --- */
+  /* --font-display:   'Outfit', -apple-system, BlinkMacSystemFont, sans-serif; */
+  /* --font-body:      'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; */
+  /* --font-mono:      'JetBrains Mono', monospace; */
+}
+
+
+/* ==========================================================================
+   2. 다크 모드 — 컴포넌트별 색 배정 (기본 테마)
+   ========================================================================== */
+:root {
+  /* --bg-main:        var(--ink); */
+  /* --bg-raised:      var(--ink-raised); */
+  /* --bg-border:      var(--ink-border); */
+  /* --bg-glass:       rgba(10, 14, 26, 0.85); */   /* 네비 유리 효과 */
+  /* --text-main:      var(--text-dark); */
+  /* --text-muted:     var(--muted); */
+  /* --accent:         var(--teal-accent); */
+  /* --accent-hover:   #38BDF8; */
+
+  /* --card-bg:            #12192C; */
+  /* --card-border:        var(--ink-border); */
+  /* --card-hover-border:  var(--teal-accent); */
+  /* --nav-bg:             rgba(10, 14, 26, 0.85); */
+
+  /* --btn-primary-bg:     var(--gradient-accent); */
+  /* --btn-primary-text:   #0A0E1A; */
+  /* --btn-primary-hover:  linear-gradient(135deg, #38BDF8 0%, #60A5FA 100%); */
+
+  /* --btn-secondary-bg:            transparent; */
+  /* --btn-secondary-border:        var(--ink-border); */
+  /* --btn-secondary-text:          var(--text-dark); */
+  /* --btn-secondary-hover-border:  var(--teal-accent); */
+
+  /* --diagram-bg:     #162035; */
+  /* --diagram-border: #1E293B; */
+
+  /* --hero-glow-opacity:  0.25; */  /* 히어로 배경 광원 세기 0~1 */
+  /* --node-canvas-opacity: 0.75; */ /* 노드 애니메이션 캔버스 투명도 0~1 */
+}
+
+
+/* ==========================================================================
+   3. 라이트 모드 — 위와 같은 토큰의 라이트 버전
+   ========================================================================== */
+[data-theme="light"] {
+  /* --bg-main:        var(--paper); */
+  /* --bg-raised:      var(--paper-raised); */
+  /* --bg-border:      var(--paper-border); */
+  /* --bg-glass:       rgba(250, 250, 252, 0.90); */
+  /* --text-main:      var(--text-light); */
+  /* --text-muted:     #64748B; */
+  /* --accent:         #0284C7; */
+  /* --accent-hover:   #0369A1; */
+
+  /* --card-bg:            #FFFFFF; */
+  /* --card-border:        var(--paper-border); */
+  /* --card-hover-border:  #0284C7; */
+  /* --nav-bg:             rgba(250, 250, 252, 0.90); */
+
+  /* --btn-primary-bg:     var(--gradient-accent); */
+  /* --btn-primary-text:   #FFFFFF; */
+  /* --btn-primary-hover:  linear-gradient(135deg, #0284C7 0%, #2563EB 100%); */
+
+  /* --btn-secondary-bg:            transparent; */
+  /* --btn-secondary-border:        var(--paper-border); */
+  /* --btn-secondary-text:          var(--text-light); */
+  /* --btn-secondary-hover-border:  #0284C7; */
+
+  /* --diagram-bg:     #F8FAFC; */
+  /* --diagram-border: #E2E8F0; */
+
+  /* --hero-glow-opacity:   0.15; */
+  /* --node-canvas-opacity: 0.6; */
+}
+
+
+/* ==========================================================================
+   4. 컴포넌트 단위 커스텀
+   --------------------------------------------------------------------------
+   토큰만으로 안 되는 것(간격, 크기, 모서리 라운드, 그림자 등)은 여기에 규칙을 씁니다.
+   원본 선택자를 그대로 쓰면 나중에 로드되므로 덮어써집니다.
+   ========================================================================== */
+
+/* 예시 — 필요할 때 주석을 푸세요
+.btn-primary {
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+*/
