@@ -37,22 +37,32 @@
     </svg>
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="logo-link" href="#home" aria-label="Byvo home">
+        <a class="logo-link" href="index.html" aria-label="Byvo home">
           <img src="assets/byvo-logo.svg" alt="Byvo" />
         </a>
         <div class="nav-links">
-          <a href="#home">Home</a>
-          <a href="#why">About</a>
-          <a href="#services">Services <svg class="nav-icon"><use href="#icon-chevron-down"></use></svg></a>
-          <a href="#solutions">Solutions</a>
-          <a href="#contact">Contact</a>
+          <a class="is-active" href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <div class="nav-item">
+            <a class="nav-item-trigger" href="services.html" aria-haspopup="true">Services <svg class="nav-icon"><use href="#icon-chevron-down"></use></svg></a>
+            <div class="nav-dropdown">
+              <a href="service-bpa.html">Business Process Automation</a>
+              <a href="service-rpa.html">Robotic Process Automation</a>
+              <a href="service-voice-agents.html">AI Voice Agents</a>
+              <a href="service-n8n-workflow.html">n8n &amp; Workflow Automation</a>
+              <a href="service-chatbots.html">AI Chatbots &amp; Copilots</a>
+              <a href="service-ai-integration.html">AI Integration &amp; Custom GPTs</a>
+            </div>
+          </div>
+          <a href="solutions.html">Solutions</a>
+          <a href="contact.html">Contact</a>
         </div>
         <div class="nav-actions">
           <button class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
             <svg class="theme-icon moon"><use href="#icon-moon"></use></svg>
             <svg class="theme-icon sun"><use href="#icon-sun"></use></svg>
           </button>
-          <a class="button button-primary button-small" href="#contact">Book a Discovery Call</a>
+          <a class="button button-primary button-small" href="contact.html">Book a Discovery Call</a>
         </div>
       </nav>
     </header>
@@ -64,8 +74,8 @@
           <h1>Turn Manual Work Into <span>Automated Systems</span> That Run Without You</h1>
           <p class="hero-copy">Byvo designs custom AI agents, chatbots, and workflow automations that plug directly into your existing stack — so your team stops repeating work a machine can do faster, cheaper, and without errors.</p>
           <div class="cta-row">
-            <a class="button button-primary" href="#contact">Book a Discovery Call</a>
-            <a class="button button-outline" href="#services">See Our Services</a>
+            <a class="button button-primary" href="contact.html">Book a Discovery Call</a>
+            <a class="button button-outline" href="services.html">See Our Services</a>
           </div>
         </div>
       </section>
@@ -111,7 +121,7 @@
                 <span>BPA for companies</span>
                 <h3>Business Process Automation (BPA)</h3>
                 <p>Automate internal operations, approvals, onboarding, reporting, and repetitive admin work.</p>
-                <a href="#contact">View Services Details →</a>
+                <a href="service-bpa.html">View Services Details →</a>
               </div>
               <img
                 src="assets/feature-bpa.png"
@@ -125,7 +135,7 @@
                 <span>RPA for manual compliance</span>
                 <h3>Robotic Process Automation (RPA)</h3>
                 <p>Replace repetitive form submission, data migration, and structured computer work with reliable bots.</p>
-                <a href="#contact">View Services Details →</a>
+                <a href="service-rpa.html">View Services Details →</a>
               </div>
               <img
                 src="assets/feature-rpa.png"
@@ -139,7 +149,7 @@
                 <span>RPA for technical ops, devops</span>
                 <h3>n8n & Custom Workflow Automation</h3>
                 <p>Connect SaaS tools and internal systems with custom triggers, logic, and data movement.</p>
-                <a href="#contact">View Services Details →</a>
+                <a href="service-n8n-workflow.html">View Services Details →</a>
               </div>
               <img
                 src="assets/feature-workflow.png"
@@ -153,7 +163,7 @@
                 <span>RPA for knowledge team</span>
                 <h3>AI Copilots & Custom GPTs</h3>
                 <p>Build domain-aware assistants for research, analysis, documentation, drafting, and team support.</p>
-                <a href="#contact">View Services Details →</a>
+                <a href="service-chatbots.html">View Services Details →</a>
               </div>
               <img
                 src="assets/feature-gpt.png"
@@ -167,7 +177,7 @@
                 <span>RPA for sales, support</span>
                 <h3>AI Voice Agents & Chatbots</h3>
                 <p>Automate inbound calls, qualify leads, answer support questions, and route conversations instantly.</p>
-                <a href="#contact">View Services Details →</a>
+                <a href="service-voice-agents.html">View Services Details →</a>
               </div>
               <img
                 src="assets/feature-voice.png"
@@ -181,7 +191,7 @@
                 <span>RPA for product, engineering</span>
                 <h3>AI Integration & Implementation</h3>
                 <p>Embed AI into websites, apps, databases, dashboards, and everyday operating systems.</p>
-                <a href="#contact">View Services Details →</a>
+                <a href="service-ai-integration.html">View Services Details →</a>
               </div>
               <img
                 src="assets/feature-integration.png"
@@ -359,7 +369,7 @@
           <p>Book a free strategy call and get a custom automation plan for your operations.</p>
           <div class="cta-row">
             <a class="button button-primary" href="mailto:hello@byvo.ai">Book a Discovery Call</a>
-            <a class="button button-outline" href="#services">See Our Services</a>
+            <a class="button button-outline" href="services.html">See Our Services</a>
           </div>
         </div>
       </section>
@@ -374,20 +384,20 @@
         </div>
         <div>
           <h3>Company</h3>
-          <a href="#home">Home</a><a href="#why">About Us</a><a href="#services">Services</a><a href="#solutions">Solutions</a><a href="#contact">Contact</a>
+          <a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="solutions.html">Solutions</a><a href="contact.html">Contact</a>
         </div>
         <div>
           <h3>Services</h3>
-          <a href="#services">BPA Strategy</a><a href="#services">RPA Services</a><a href="#services">AI Voice Agents</a><a href="#services">AI Chatbots</a><a href="#services">AI Integration</a>
+          <a href="service-bpa.html">BPA Strategy</a><a href="service-rpa.html">RPA Services</a><a href="service-voice-agents.html">AI Voice Agents</a><a href="service-chatbots.html">AI Chatbots</a><a href="service-ai-integration.html">AI Integration</a>
         </div>
         <div>
           <h3>Solutions</h3>
-          <a href="#solutions">Lead Generation</a><a href="#solutions">Support Automation</a><a href="#solutions">Data & Finance</a><a href="#solutions">Recruitment</a>
+          <a href="solutions.html#lead-gen">Lead Generation</a><a href="solutions.html#support">Support Automation</a><a href="solutions.html#finance">Data &amp; Finance</a><a href="solutions.html#recruitment">Recruitment</a>
         </div>
       </div>
       <div class="container footer-bottom">
         <span>© 2026 Byvo All rights reserved.</span>
-        <span>Terms & Conditions&nbsp;&nbsp;&nbsp; Privacy Policy</span>
+        <span><a href="terms.html">Terms &amp; Conditions</a>&nbsp;&nbsp;&nbsp;<a href="privacy-policy.html">Privacy Policy</a></span>
       </div>
     </footer>
 
