@@ -49,22 +49,31 @@
   overflow: hidden;
   isolation: isolate;
   background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
+    radial-gradient(circle at 85% 10%, rgba(0, 198, 224, 0.38), rgba(0, 85, 98, 0.05) 30%, rgba(0, 0, 0, 0) 57%),
+    radial-gradient(circle at 43% 78%, rgba(0, 198, 224, 0.35), rgba(0, 85, 98, 0.07) 24%, rgba(0, 0, 0, 0) 52%),
     #000;
 }
 
 .hero.glow-section {
   background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
+    url("assets/hero-bg.png") center / cover no-repeat,
     #000;
 }
 
 .final-cta.glow-section {
   background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
+    url("assets/hero-bg.png") center / cover no-repeat,
     #000;
 }
 
 [data-theme="light"] .hero.glow-section,
 [data-theme="light"] .final-cta.glow-section {
   background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, var(--bg) 100%),
+    url("assets/hero-bg-light.png") center / cover no-repeat,
     var(--bg);
 }
 
@@ -74,6 +83,7 @@
   inset: -180px -120px;
   z-index: -2;
   background:
+    linear-gradient(115deg, transparent 20%, rgba(0, 198, 224, 0.13) 28%, transparent 41%),
     linear-gradient(145deg, transparent 52%, rgba(0, 198, 224, 0.08) 65%, transparent 76%);
   opacity: 0.9;
 }
