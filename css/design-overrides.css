@@ -205,3 +205,41 @@
 .pill-badge .badge-dot {
   display: none;
 }
+
+/* --------------------------------------------------------------------------
+   12. 본문 스케일 — 홈과 맞추기
+   --------------------------------------------------------------------------
+   컨테이너 폭과 히어로 헤드라인이 홈과 달라 페이지를 오갈 때 크기가 바뀌어 보입니다.
+   홈 styles.css 와 같은 식을 씁니다.
+   -------------------------------------------------------------------------- */
+.container {
+  width: min(960px, calc(100% - 38.4px));
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+h1 {
+  font-size: clamp(46.4px, 3.36vw, 64px);   /* Display/D1 — 홈과 동일 */
+}
+
+h2 {
+  font-size: 48px;                          /* Display/D2 — 홈과 동일 */
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 19.2px;                        /* Heading/H3 */
+  line-height: 1.2;
+}
+
+@media (max-width: 784px) {
+  h1 {
+    font-size: 44.8px;
+  }
+
+  h2 {
+    font-size: 35.2px;
+  }
+}
