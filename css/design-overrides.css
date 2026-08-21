@@ -36,28 +36,22 @@
    9. 배지 — 홈의 "AI Automation Agency Built for Operators" 스펙
    --------------------------------------------------------------------------
    구버전 .pill-badge 는 반투명 시안 채움 + 테두리 + 글로우 + 모노 대문자였습니다.
-   홈 배지(.hero .badge)는 솔리드 teal/600 알약에 테두리·글로우 없음, 본문 서체이고
-   Dark/Light 양쪽에서 같은 색을 씁니다. 그래서 토큰이 아니라 실값을 씁니다.
+   홈 배지는 --panel 채움에 --soft 텍스트, 테두리·글로우 없음, 본문 서체입니다.
    크기는 홈과 같은 실값입니다.
    -------------------------------------------------------------------------- */
 .pill-badge {
   gap: 0;
   padding: 4.8px 14.4px;
-  background-color: #002C32;              /* surface/raised     teal/600 */
+  background-color: var(--panel);         /* surface/brand-subtle */
   border: 0;
   box-shadow: none;
-  color: #E8EEF2;                         /* text/secondary     mint/100 */
+  color: var(--soft);                     /* text/secondary */
   font-family: inherit;
   font-size: 13.6px;
   font-weight: 400;
   letter-spacing: normal;
   line-height: 1.6;
   text-transform: none;
-}
-
-[data-theme="light"] .pill-badge {
-  background-color: #002C32;
-  color: #E8EEF2;
 }
 
 /* 홈 배지에는 점이 없습니다 */
