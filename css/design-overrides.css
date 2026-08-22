@@ -54,6 +54,16 @@
   text-transform: none;
 }
 
+/* ⚠️ css/style.css 의 [data-theme="light"] .pill-badge 가 (0,2,0) 이라
+   위의 .pill-badge (0,1,0) 를 이깁니다. 같은 우선순위로 다시 덮어야 합니다.
+   이 블록을 지우면 라이트 모드에서 구버전 파란색 배지로 되돌아갑니다. */
+[data-theme="light"] .pill-badge {
+  background-color: var(--panel);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--soft);
+}
+
 /* 홈 배지에는 점이 없습니다 */
 .pill-badge .badge-dot {
   display: none;
