@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
+  <script>
+    // 첫 페인트 전에 테마를 확정해 페이지 이동 시 깜빡임을 막습니다.
+    (function () {
+      var k = "byvo_theme_preference";
+      var t = localStorage.getItem(k) || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
@@ -8,7 +19,10 @@
   <meta name="description" content="Byvo is an AI automation agency helping service businesses replace manual workflows with custom AI agents, chatbots, and workflow systems. Here's how we work and why.">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23050F0D'/><path d='M50 20 C65 35 65 65 50 80 C35 65 35 35 50 20 Z' fill='%237FEAD1'/><circle cx='50' cy='50' r='10' fill='%230E3B34'/></svg>">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/base.css?v=20260822a" />
+  <link rel="stylesheet" href="css/style.css?v=20260822a">
+  <link rel="stylesheet" href="css/design-overrides.css?v=20260822a">
+  <link rel="stylesheet" href="css/site-chrome.css?v=20260822a" />
 </head>
 <body>
 
@@ -16,119 +30,43 @@
   <div id="scroll-progress"></div>
 
   <!-- GLOBAL NAVBAR -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="logo-wrapper">
-        <div class="logo-mark">
-          <svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M50 15 C70 35 70 65 50 85 C30 65 30 35 50 15 Z" fill="var(--accent)"/>
-            <path d="M15 50 C35 30 65 30 85 50 C65 70 35 70 15 50 Z" fill="var(--accent)" opacity="0.8"/>
-            <circle cx="50" cy="50" r="10" fill="var(--bg-main)"/>
-          </svg>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-logo" href="index.html" aria-label="Byvo home">
+          <img src="assets/byvo-logo.svg" alt="Byvo" />
+        </a>
+        <div class="site-nav-links">
+        <a href="index.html">Home</a>
+        <a class="is-active" href="about.html">About</a>
+        <div class="site-nav-item">
+          <a class="site-nav-trigger" href="services.html" aria-haspopup="true">Services
+            <svg class="site-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </a>
+          <div class="site-dropdown">
+            <a href="service-bpa.html">Business Process Automation</a>
+            <a href="service-rpa.html">Robotic Process Automation</a>
+            <a href="service-voice-agents.html">AI Voice Agents</a>
+            <a href="service-n8n-workflow.html">n8n &amp; Workflow Automation</a>
+            <a href="service-chatbots.html">AI Chatbots &amp; Copilots</a>
+            <a href="service-ai-integration.html">AI Integration &amp; Custom GPTs</a>
+          </div>
         </div>
-        <span>Byvo</span>
-      </a>
-
-      <nav aria-label="Main Navigation">
-        <ul class="nav-links">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="about.html" class="nav-link active">About</a></li>
-          <li class="nav-item-dropdown">
-            <a href="services.html" class="nav-link dropdown-trigger">
-              Services
-              <svg class="dropdown-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </a>
-            
-            <div class="mega-dropdown">
-              <a href="service-bpa.html" class="mega-item">
-                <div class="mega-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                </div>
-                <div>
-                  <div class="mega-title">Business Process Automation</div>
-                  <div class="mega-desc">Automate approvals, scheduling, and notifications end to end.</div>
-                </div>
-              </a>
-              <a href="service-rpa.html" class="mega-item">
-                <div class="mega-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
-                </div>
-                <div>
-                  <div class="mega-title">Robotic Process Automation</div>
-                  <div class="mega-desc">Rule-based bots for data entry, forms, and back-office tasks.</div>
-                </div>
-              </a>
-              <a href="service-voice-agents.html" class="mega-item">
-                <div class="mega-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </div>
-                <div>
-                  <div class="mega-title">AI Voice Agents</div>
-                  <div class="mega-desc">Answer, qualify, and route calls 24/7 without adding headcount.</div>
-                </div>
-              </a>
-              <a href="service-n8n-workflow.html" class="mega-item">
-                <div class="mega-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                </div>
-                <div>
-                  <div class="mega-title">n8n & Workflow Automation</div>
-                  <div class="mega-desc">Connect every tool in your stack into one reliable pipeline.</div>
-                </div>
-              </a>
-              <a href="service-chatbots.html" class="mega-item">
-                <div class="mega-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                </div>
-                <div>
-                  <div class="mega-title">AI Chatbots & Copilots</div>
-                  <div class="mega-desc">On-brand assistants that resolve support and qualify leads instantly.</div>
-                </div>
-              </a>
-              <a href="service-ai-integration.html" class="mega-item">
-                <div class="mega-icon-box">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-                </div>
-                <div>
-                  <div class="mega-title">AI Integration & Custom GPTs</div>
-                  <div class="mega-desc">Wire GPT-4, Claude, or open-source models into your software.</div>
-                </div>
-              </a>
-            </div>
-          </li>
-          <li><a href="solutions.html" class="nav-link">Solutions</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
+        <a href="solutions.html">Solutions</a>
+        <a href="contact.html">Contact</a>
+        </div>
+        <div class="site-nav-actions">
+          <button class="site-theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+            <svg class="site-theme-icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.99 12.79A9 9 0 1 1 11.21 3.01 7 7 0 0 0 20.99 12.79Z" /></svg>
+            <svg class="site-theme-icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>
+          </button>
+          <a class="site-btn" href="contact.html">Book a Discovery Call</a>
+        </div>
       </nav>
-
-      <div class="nav-actions">
-        <button class="theme-toggle-btn" aria-label="Toggle Theme">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle></svg>
-        </button>
-        <button class="btn btn-primary" data-modal="discovery">
-          <span>Book a Discovery Call</span>
-          <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </button>
-        <button class="mobile-toggle" aria-label="Toggle Mobile Menu">&#9776;</button>
-      </div>
-    </div>
-
-    <div class="mobile-menu-drawer">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="about.html" class="nav-link active">About</a>
-      <a href="services.html" class="nav-link">Services</a>
-      <a href="solutions.html" class="nav-link">Solutions</a>
-      <a href="contact.html" class="nav-link">Contact</a>
-      <button class="btn btn-primary" data-modal="discovery" style="margin-top: 1rem; width: 100%;">
-        Book a Discovery Call
-      </button>
-    </div>
-  </header>
+    </header>
 
   <!-- HERO SECTION -->
-  <section class="section" style="padding-top: 5rem; padding-bottom: 4rem; position: relative;">
+  <section class="section glow-section" style="padding-top: 5rem; padding-bottom: 4rem; position: relative;">
     <div class="hero-glow-bg"></div>
-    <canvas class="node-field-canvas" data-speed="0.4" data-count="50"></canvas>
 
     <div class="container" style="position: relative; z-index: 1; text-align: center; max-width: 900px;">
       <div class="pill-badge fade-down" style="margin-bottom: 1.25rem; display: inline-flex;"><span class="badge-dot"></span> ABOUT BYVO</div>
@@ -196,7 +134,6 @@
 
   <!-- SECTION: TECH STACK TIMELINE -->
   <section class="section section-alt" style="position: relative;">
-    <canvas class="node-field-canvas" data-speed="0.3" data-count="35"></canvas>
 
     <div class="container" style="position: relative; z-index: 1; max-width: 900px;">
       <div style="text-align: center; margin-bottom: 3.5rem;">
@@ -229,72 +166,31 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="logo-wrapper" style="margin-bottom: 1rem;">
-            <div class="logo-mark">
-              <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 15 C70 35 70 65 50 85 C30 65 30 35 50 15 Z" fill="var(--accent)"/>
-                <path d="M15 50 C35 30 65 30 85 50 C65 70 35 70 15 50 Z" fill="var(--accent)" opacity="0.8"/>
-                <circle cx="50" cy="50" r="10" fill="var(--bg-main)"/>
-              </svg>
-            </div>
-            <span>Byvo</span>
-          </a>
-          <p style="font-size: 0.9rem; max-width: 320px; margin-bottom: 1.5rem;">
-            Byvo is an AI automation agency designing and deploying workflow systems, AI voice agents, chatbots, and custom integrations.
-          </p>
-          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">
-            Email: [PLACEHOLDER EMAIL]<br>
-            Phone: [PLACEHOLDER PHONE]<br>
-            Address: [PLACEHOLDER ADDRESS]
-          </div>
+    <footer class="site-footer">
+      <div class="site-footer-inner site-footer-grid">
+        <div class="site-footer-brand">
+          <img src="assets/byvo-logo.svg" alt="Byvo" />
+          <p>Byvo is an AI automation agency designing and deploying workflow systems, AI voice agents, chatbots, and custom integrations.</p>
+          <p>Email: [PLACEHOLDER EMAIL]<br />Phone: [PLACEHOLDER PHONE]<br />Address: [PLACEHOLDER ADDRESS]</p>
         </div>
-
-        <div>
-          <div class="footer-col-title">Company</div>
-          <ul class="footer-links">
-            <li><a href="index.html" class="footer-link">Home</a></li>
-            <li><a href="about.html" class="footer-link">About Us</a></li>
-            <li><a href="services.html" class="footer-link">Services</a></li>
-            <li><a href="solutions.html" class="footer-link">Solutions</a></li>
-            <li><a href="contact.html" class="footer-link">Contact</a></li>
-          </ul>
+        <div class="site-footer-col">
+          <h3>Company</h3>
+          <a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="solutions.html">Solutions</a><a href="contact.html">Contact</a>
         </div>
-
-        <div>
-          <div class="footer-col-title">Services</div>
-          <ul class="footer-links">
-            <li><a href="service-bpa.html" class="footer-link">BPA Strategy</a></li>
-            <li><a href="service-rpa.html" class="footer-link">RPA Services</a></li>
-            <li><a href="service-voice-agents.html" class="footer-link">AI Voice Agents</a></li>
-            <li><a href="service-chatbots.html" class="footer-link">AI Chatbots</a></li>
-            <li><a href="service-ai-integration.html" class="footer-link">AI Integration</a></li>
-          </ul>
+        <div class="site-footer-col">
+          <h3>Services</h3>
+          <a href="service-bpa.html">BPA Strategy</a><a href="service-rpa.html">RPA Services</a><a href="service-voice-agents.html">AI Voice Agents</a><a href="service-chatbots.html">AI Chatbots</a><a href="service-ai-integration.html">AI Integration</a>
         </div>
-
-        <div>
-          <div class="footer-col-title">Solutions</div>
-          <ul class="footer-links">
-            <li><a href="solutions.html#lead-gen" class="footer-link">Lead Generation</a></li>
-            <li><a href="solutions.html#support" class="footer-link">Support Automation</a></li>
-            <li><a href="solutions.html#finance" class="footer-link">Data & Finance</a></li>
-            <li><a href="solutions.html#recruitment" class="footer-link">Recruitment</a></li>
-          </ul>
+        <div class="site-footer-col">
+          <h3>Solutions</h3>
+          <a href="solutions.html#lead-gen">Lead Generation</a><a href="solutions.html#support">Support Automation</a><a href="solutions.html#finance">Data &amp; Finance</a><a href="solutions.html#recruitment">Recruitment</a>
         </div>
       </div>
-
-      <div class="footer-bottom">
-        <div>© 2026 Byvo. All Rights Reserved.</div>
-        <div style="display: flex; gap: 1.5rem;">
-          <a href="terms.html" class="footer-link">Terms & Conditions</a>
-          <a href="privacy-policy.html" class="footer-link">Privacy Policy</a>
-        </div>
+      <div class="site-footer-inner site-footer-bottom">
+        <span>© 2026 Byvo All rights reserved.</span>
+        <span class="site-footer-legal"><a href="terms.html">Terms &amp; Conditions</a><a href="privacy-policy.html">Privacy Policy</a></span>
       </div>
-    </div>
-  </footer>
+    </footer>
 
   <!-- DISCOVERY MODAL -->
   <div class="modal-backdrop" id="discovery-modal">
@@ -328,10 +224,9 @@
     </div>
   </div>
 
-  <script src="js/theme.js"></script>
-  <script src="js/node-field.js"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/modal.js"></script>
-  <script src="js/main.js"></script>
-</body>
+  <script src="js/nav.js?v=20260822a"></script>
+  <script src="js/modal.js?v=20260822a"></script>
+  <script src="js/main.js?v=20260822a"></script>
+    <script src="js/site-chrome.js?v=20260822a"></script>
+  </body>
 </html>

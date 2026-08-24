@@ -1,0 +1,85 @@
+/* ==========================================================================
+   BYVO — DESIGN OVERRIDES (구버전 12개 페이지 전용)
+   --------------------------------------------------------------------------
+   토큰 · 리셋 · 타이포 · 컨테이너는 css/base.css 가 단독으로 소유합니다.
+   여기에는 css/style.css 에만 있는 규칙 중, 구버전 값이 하드코딩되어
+   토큰으로 덮이지 않는 것들만 남깁니다.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   7. 히어로 배경 — 노드 애니메이션 대신 홈과 같은 이미지
+   --------------------------------------------------------------------------
+   node-field 캔버스는 각 페이지 마크업에서 제거했습니다.
+   -------------------------------------------------------------------------- */
+.glow-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, #000 100%),
+    url("../assets/hero-bg.png") center / cover no-repeat,
+    #000;
+}
+
+[data-theme="light"] .glow-section {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 68%, var(--bg-main) 100%),
+    url("../assets/hero-bg-light.png") center / cover no-repeat,
+    var(--bg-main);
+}
+
+/* 이미지가 배경을 맡으므로 기존 radial glow 는 끕니다 */
+.glow-section .hero-glow-bg {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   9. 배지 — 홈의 "AI Automation Agency Built for Operators" 스펙
+   --------------------------------------------------------------------------
+   구버전 .pill-badge 는 반투명 시안 채움 + 테두리 + 글로우 + 모노 대문자였습니다.
+   홈 배지는 --panel 채움에 --soft 텍스트, 테두리·글로우 없음, 본문 서체입니다.
+   크기는 홈과 같은 실값입니다.
+   -------------------------------------------------------------------------- */
+.pill-badge {
+  gap: 0;
+  padding: 4.8px 14.4px;
+  background-color: var(--panel);         /* surface/brand-subtle */
+  border: 0;
+  box-shadow: none;
+  color: var(--soft);                     /* text/secondary */
+  font-family: inherit;
+  font-size: 13.6px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.6;
+  text-transform: none;
+}
+
+/* ⚠️ css/style.css 의 [data-theme="light"] .pill-badge 가 (0,2,0) 이라
+   위의 .pill-badge (0,1,0) 를 이깁니다. 같은 우선순위로 다시 덮어야 합니다.
+   이 블록을 지우면 라이트 모드에서 구버전 파란색 배지로 되돌아갑니다. */
+[data-theme="light"] .pill-badge {
+  background-color: var(--panel);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--soft);
+}
+
+/* 홈 배지에는 점이 없습니다 */
+.pill-badge .badge-dot {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   그라디언트 텍스트
+   --------------------------------------------------------------------------
+   css/style.css 는 구버전 파랑(#22D3EE → #3B82F6)을 하드코딩합니다.
+   Figma Handoff Notes 9번대로 장식 그라디언트는 토큰화 예외이지만,
+   브랜드 램프는 --brand-gradient 하나로 관리합니다.
+   -------------------------------------------------------------------------- */
+.accent-gradient-text,
+[data-theme="light"] .accent-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

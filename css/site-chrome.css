@@ -1,0 +1,374 @@
+/* ==========================================================================
+   BYVO — SITE CHROME (헤더 · 푸터 공통 컴포넌트)
+   --------------------------------------------------------------------------
+   13개 페이지가 모두 이 파일 하나와 동일한 마크업을 씁니다.
+   홈(styles.css)과 구 페이지(css/style.css)의 토큰 이름이 서로 달라서,
+   어느 쪽에도 의존하지 않도록 --chrome-* 토큰을 자체적으로 정의합니다.
+   값은 디자인.md 의 Semantic Color 를 따르고, 크기는 홈 기준(Figma × 0.8)입니다.
+
+   클래스는 전부 site- 접두사를 써서 두 스타일시트와 이름이 겹치지 않습니다.
+   ========================================================================== */
+
+:root {
+  --chrome-canvas: #001012;                       /* background/canvas   teal/950 */
+  --chrome-glass: rgba(0, 16, 18, 0.9);           /* 내비 글래스 */
+  --chrome-surface: #001c20;                      /* 드롭다운 면 */
+  --chrome-border: rgba(198, 214, 213, 0.12);     /* border/default      mint/300 12% */
+  --chrome-text: #ffffff;                         /* text/primary        base/white */
+  --chrome-text-2: #e8eef2;                       /* text/secondary      mint/100 */
+  --chrome-text-3: #c6d6d5;                       /* text/tertiary       mint/300 */
+  --chrome-brand: #00c6e0;                        /* surface/brand       cyan/400 */
+  --chrome-brand-text: #00c6e0;                   /* text/brand          cyan/400 */
+  --chrome-on-brand: #0b1a1c;                     /* text/on-brand       mint/700 */
+  --chrome-panel: rgba(5, 60, 68, 0.24);          /* surface/alpha-strong */
+  --chrome-hover: rgba(0, 198, 224, 0.08);
+  --chrome-shadow: none;                          /* 그림자는 Light 전용 */
+  --chrome-logo-filter: none;
+}
+
+[data-theme="light"] {
+  --chrome-canvas: #ffffff;                       /* background/canvas   base/white */
+  --chrome-glass: rgba(255, 255, 255, 0.9);
+  --chrome-surface: #f2f7f7;                      /* background/subtle   mint/50 */
+  --chrome-border: rgba(11, 26, 28, 0.12);        /* border/default      mint/700 12% */
+  --chrome-text: #001012;                         /* text/primary        teal/950 */
+  --chrome-text-2: #35494b;                       /* text/secondary      mint/600 */
+  --chrome-text-3: #6c7475;                       /* text/tertiary       mint/500 */
+  --chrome-brand: #00c6e0;                        /* surface/brand 은 양 모드 동일 */
+  --chrome-brand-text: #016a74;                   /* text/brand          cyan/700 */
+  --chrome-on-brand: #0b1a1c;
+  --chrome-panel: #dff5f3;                        /* surface/brand-subtle */
+  --chrome-hover: rgba(0, 198, 224, 0.12);
+  --chrome-shadow:                                /* Figma Elevation/2 */
+    0 3.2px 6.4px -1.6px rgba(11, 26, 28, 0.08),
+    0 1.6px 3.2px -0.8px rgba(11, 26, 28, 0.06);
+  --chrome-logo-filter: invert(1);
+}
+
+/* --------------------------------------------------------------------------
+   스크롤바 — 페이지마다 폭이 다르면 뷰포트 폭이 달라져서
+   가운데 정렬된 콘텐츠가 좌우로 밀립니다. 전 페이지에서 같게 고정합니다.
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--chrome-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--chrome-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--chrome-brand-text);
+}
+
+/* --------------------------------------------------------------------------
+   헤더
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  background: var(--chrome-glass);
+  backdrop-filter: blur(14.4px);
+  -webkit-backdrop-filter: blur(14.4px);
+  /* 페이지 스타일시트마다 body line-height 가 달라서 명시합니다
+     (styles.css 는 normal, css/style.css 는 1.6) */
+  font: 500 12.8px/1.25 Inter, "Google Sans Code", Arial, sans-serif;
+}
+
+.site-nav {
+  width: min(960px, calc(100% - 38.4px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 19.2px;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.site-logo img {
+  display: block;
+  width: 92.8px;
+  height: auto;
+  filter: var(--chrome-logo-filter);
+}
+
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25.6px;
+  font-size: 12.8px;
+  font-weight: 500;
+}
+
+.site-nav-links > a,
+.site-nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6.4px;
+  color: var(--chrome-text-2);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-nav-links > a:hover,
+.site-nav-trigger:hover,
+.site-nav-links > a.is-active,
+.site-nav-item.is-active .site-nav-trigger {
+  color: var(--chrome-text);
+}
+
+.site-nav-icon {
+  width: 12.8px;
+  height: 12.8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --------------------------------------------------------------------------
+   서비스 드롭다운
+   -------------------------------------------------------------------------- */
+.site-nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4.8px);
+  z-index: 110;
+  min-width: 208px;
+  padding: 6.4px;
+  display: grid;
+  gap: 1.6px;
+  background: var(--chrome-surface);
+  border: 1px solid var(--chrome-border);
+  border-radius: 12.8px;
+  box-shadow: var(--chrome-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+
+/* 트리거와 패널 사이 간격을 덮어 hover 가 끊기지 않게 */
+.site-dropdown::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -9.6px;
+  height: 9.6px;
+}
+
+.site-nav-item:hover .site-dropdown,
+.site-nav-item:focus-within .site-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.site-dropdown a {
+  display: block;
+  padding: 6.4px 9.6px;
+  border-radius: 6.4px;
+  color: var(--chrome-text-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.site-dropdown a:hover,
+.site-dropdown a:focus-visible {
+  background: var(--chrome-hover);
+  color: var(--chrome-brand-text);
+}
+
+/* --------------------------------------------------------------------------
+   테마 토글 · CTA 버튼
+   -------------------------------------------------------------------------- */
+.site-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 9.6px;
+}
+
+.site-theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 43.2px;
+  height: 43.2px;
+  padding: 0;
+  border: 1px solid var(--chrome-border);
+  border-radius: 999px;
+  background: var(--chrome-panel);
+  color: var(--chrome-text-2);
+  cursor: pointer;
+}
+
+.site-theme-icon {
+  position: absolute;
+  width: 17.6px;
+  height: 17.6px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+/* 다크에서는 해(= 누르면 라이트로), 라이트에서는 달 */
+.site-theme-icon.moon {
+  opacity: 0;
+  transform: scale(0.72) rotate(-30deg);
+}
+
+[data-theme="light"] .site-theme-icon.sun {
+  opacity: 0;
+  transform: scale(0.72) rotate(30deg);
+}
+
+[data-theme="light"] .site-theme-icon.moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.site-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43.2px;
+  padding: 12.8px 25.6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chrome-brand);
+  color: var(--chrome-on-brand);
+  box-shadow: 0 0 22.4px rgba(0, 198, 224, 0.18);
+  font: inherit;
+  font-size: 14.4px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   푸터
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: 256px 0 20.8px;
+  background: var(--chrome-canvas);
+  color: var(--chrome-text);
+  font: 400 11.2px/1.4 Inter, "Google Sans Code", Arial, sans-serif;
+}
+
+.site-footer-inner {
+  width: min(960px, calc(100% - 38.4px));
+  margin: 0 auto;
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 305.6px repeat(3, 1fr);
+  gap: 19.2px;
+  padding-bottom: 19.2px;
+}
+
+.site-footer-brand {
+  display: grid;
+  gap: 19.2px;
+  align-content: start;
+}
+
+.site-footer-brand img {
+  width: 92.8px;
+  height: auto;
+  filter: var(--chrome-logo-filter);
+}
+
+.site-footer-brand p {
+  margin: 0;
+  color: var(--chrome-text-3);
+  font-size: 11.2px;
+  line-height: 1.6;
+}
+
+.site-footer-col h3 {
+  margin: 0 0 12.8px;
+  color: var(--chrome-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.site-footer-col {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.site-footer a {
+  color: var(--chrome-text-3);
+  font-size: 11.2px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-footer a:hover {
+  color: var(--chrome-brand-text);
+}
+
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 19.2px;
+  border-top: 1px solid var(--chrome-border);
+  padding-top: 19.2px;
+  color: var(--chrome-text-3);
+  font-size: 9.6px;
+}
+
+.site-footer-legal {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 19.2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 784px) {
+  .site-nav-links {
+    display: none;
+  }
+
+  .site-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .site-footer {
+    padding-top: 96px;
+  }
+}
